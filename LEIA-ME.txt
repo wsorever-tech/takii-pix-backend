@@ -1,0 +1,46 @@
+TAKII PIX — cobrança automática sem olhar comprovante
+=======================================================
+
+O QUE É ISSO
+-------------
+Um "robôzinho" separado da extensão do Chrome. Ele:
+  1. Cria a cobrança Pix (QR code + "copia e cola") quando o cliente pede.
+  2. Recebe a confirmação do Mercado Pago sozinho, na hora que o cliente paga
+     — sem você precisar olhar print de comprovante.
+  3. Guarda isso num arquivo (pedidos.json) que a extensão pode consultar.
+
+ELE PRECISA FICAR "LIGADO" EM ALGUM LUGAR NA INTERNET
+-------------------------------------------------------
+Hoje ele só roda no seu computador (ou aqui comigo). Pra funcionar de verdade,
+24 horas por dia, ele precisa estar hospedado em algum serviço (ex.: Railway,
+Render, Vercel). Isso é a parte que falta — me diga se quer que eu escolha um
+serviço gratuito e deixe tudo pronto, clicando, sem precisar saber de
+terminal.
+
+O QUE VOCÊ PRECISA FAZER (só isso, o resto eu já deixei pronto)
+-----------------------------------------------------------------
+1. Entrar em: https://www.mercadopago.com.br/developers/panel/app
+2. Criar (ou abrir) sua aplicação.
+3. Clicar em "Credenciais" → pegar o "Access Token" (comece pelo de TESTE).
+4. Clicar em "Webhooks" → pegar a "Chave secreta" (assinatura).
+5. Me mandar esses dois valores aqui no chat (eu coloco no arquivo .env sem
+   mostrar eles de novo pra ninguém) — ou, se preferir, você mesmo abre o
+   arquivo ".env.example", renomeia pra ".env" e cola lá.
+
+DEPOIS DISSO
+-------------
+Eu:
+  - Hospedo esse backend (com sua autorização) ou te mostro como clicar pra
+    hospedar sozinho.
+  - Registro a URL do webhook no Dashboard do Mercado Pago.
+  - Ligo a extensão nele: quando o pedido aparecer como "pago" automaticamente,
+    a extensão já libera a entrega e troca a etiqueta sozinha, sem você
+    precisar conferir comprovante manualmente.
+
+IMPORTANTE
+-----------
+- Comece sempre com credencial de TESTE. Só troque pra produção quando tiver
+  testado um Pix de verdade, pequeno, e confirmado que chegou certinho.
+- A API do Mercado Pago, pra testes com Orders API, exige um "usuário de
+  teste" como comprador (não pode ser seu próprio e-mail). Eu crio esse
+  usuário de teste pra você quando formos testar.

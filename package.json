@@ -1,0 +1,14 @@
+{
+  "name": "takii-pix-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend que cria cobranças Pix (Mercado Pago) e confirma pagamento automaticamente via webhook, para o Takii Express.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5"
+  }
+}
